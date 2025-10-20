@@ -19,5 +19,5 @@ public class Team {
 
     private String name;
     private String description;
-    private Long company;
+    private Long company; // should be a relation to Company entity
 }
