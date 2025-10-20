@@ -1,11 +1,12 @@
 package cooksystem.server.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @NoArgsConstructor
@@ -19,5 +20,13 @@ public class Team {
 
     private String name;
     private String description;
-    private Long company; // should be a relation to Company entity
+
+    // many-to-one relationship with Company entity
+    @ManyToOne
+    @JoinColumn(name = "company_id") // foreign key
+    private Company company;
+
+    // inverse side of the user_team relationship
+    @ManyToMany(mappedBy = "teams") // teams set in user entity
+    private Set<User> users = new HashSet<>();
 }
