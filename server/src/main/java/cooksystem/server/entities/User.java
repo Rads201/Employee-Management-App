@@ -1,12 +1,12 @@
 package cooksystem.server.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @NoArgsConstructor
@@ -28,8 +28,19 @@ public class User {
     private String email;
     private String phone;
 
-    private boolean active;
-    private boolean admin;
+    // default values
+    private boolean active = false;
+    private boolean admin = false;
 
     private String status;
+
+    // many-to-many relationship with Team entity
+    // user can be in multiple teams
+    @ManyToMany
+    @JoinTable(
+            name = "user_team",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "team_id")
+    )
+    private Set<Team> teams = new HashSet<>();
 }
