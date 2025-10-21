@@ -25,4 +25,8 @@ public class Company {
     // one Company can have many Teams
     @OneToMany(mappedBy = "company", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<Team> teams = new HashSet<>();
+
+    // inverse side of the user_company relationship
+    @ManyToMany(mappedBy = "companies") // companies set in user entity
+    private Set<User> users = new HashSet<>();
 }
