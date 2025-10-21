@@ -5,7 +5,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -53,4 +55,9 @@ public class User {
             inverseJoinColumns = @JoinColumn(name = "company_id")
     )
     private Set<Company> companies = new HashSet<>();
+
+    // one-to-many relationship with Announcements entity
+    // one User can have many Announcements
+    @OneToMany(mappedBy = "author", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Announcements> announcements = new ArrayList<>();
 }

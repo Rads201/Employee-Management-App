@@ -1,8 +1,6 @@
 package cooksystem.server.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -26,6 +24,13 @@ public class Announcements {
     private String title;
     private String message;
 
-    private Long company; // should be a relation to Company entity
-    private Long author;  // should be a relation to User entity
+    // many-to-one relationship with Company entity
+    @ManyToOne
+    @JoinColumn // defaults to company_id as foreign key
+    private Company company;
+
+    // many-to-one relationship with User entity
+    @ManyToOne
+    @JoinColumn // defaults to author_id as foreign key
+    private User author;
 }

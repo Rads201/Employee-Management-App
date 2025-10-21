@@ -5,7 +5,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -29,4 +31,9 @@ public class Company {
     // inverse side of the user_company relationship
     @ManyToMany(mappedBy = "companies") // companies set in user entity
     private Set<User> users = new HashSet<>();
+
+    // one-to-many relationship with Announcements entity
+    // one Company can have many Announcements
+    @OneToMany(mappedBy = "company", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Announcements> announcements = new ArrayList<>();
 }
