@@ -23,7 +23,7 @@ public class Team {
 
     // many-to-one relationship with Company entity
     @ManyToOne
-    @JoinColumn(name = "company_id") // foreign key
+    @JoinColumn // defaults to company_id as foreign key
     private Company company;
 
     // inverse side of the user_team relationship
