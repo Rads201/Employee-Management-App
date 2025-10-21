@@ -9,6 +9,5 @@ import lombok.Setter;
 @Setter
 public class CredentialsDto {
     private String username;
-    // TODO: Add encryption or hashing? If time allows
     private String password;
 }
