@@ -3,26 +3,44 @@
 
 ### CredentialsDto
 ```javascript
-{ // CredentialsDto
-  username: 'string',
-  password: 'string'
+{
+    username: 'string',
 }
 ```
 
 ### ProfileDto
 ```javascript
-{ // ProfileDto
-  first: 'string',
-  last: 'string',
-  email: 'string',
-  phone: 'string'
+{
+    first: 'string',
+    last: 'string',
+    email: 'string',
+    phone: 'string'
+}
+```
+
+### UserStateDto
+```javascript
+{
+    active: 'boolean',
+    admin: 'boolean',
+    status: 'PENDING | JOINED'
 }
 ```
 
 ### UserRequestDto
 ```javascript
-{ // UserRequestDto
-  credentials: 'CredentialsDto',
-  profile: 'ProfileDto'
+{
+    credentials: 'CredentialsDto',
+    profile: 'ProfileDto'
+}
+```
+
+### UserResponseDto
+```javascript
+{
+    id: 'number',
+    credentials: 'CredentialsDto',
+    profile: 'ProfileDto'
+    state: 'UserStateDto'
 }
 ```

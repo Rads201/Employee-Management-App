@@ -2,6 +2,7 @@ package cooksystem.server.entities;
 
 import cooksystem.server.entities.embaddables.Credentials;
 import cooksystem.server.entities.embaddables.Profile;
+import cooksystem.server.entities.embaddables.UserState;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -29,11 +30,13 @@ public class User {
     @Embedded
     private Profile profile;
 
-    // default values
-    private boolean active = false;
-    private boolean admin = false;
-
-    private String status;
+    @Embedded
+    @AttributeOverrides({
+            @AttributeOverride(name = "active", column = @Column(name = "active")),
+            @AttributeOverride(name = "admin", column = @Column(name = "admin")),
+            @AttributeOverride(name = "status", column = @Column(name = "status"))
+    }) // do not override column names in database
+    private UserState userState;
 
     // many-to-many relationship with Team entity
     // user can be in multiple teams
