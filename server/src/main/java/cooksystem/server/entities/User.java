@@ -1,5 +1,6 @@
 package cooksystem.server.entities;
 
+import cooksystem.server.entities.embaddables.Credentials;
 import cooksystem.server.entities.embaddables.Profile;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -22,8 +23,8 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String username;
-    private String password;
+    @Embedded
+    private Credentials credentials;
 
     @Embedded
     private Profile profile;
