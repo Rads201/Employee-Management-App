@@ -1,5 +1,6 @@
 package cooksystem.server.entities;
 
+import cooksystem.server.entities.embaddables.Profile;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -24,11 +25,8 @@ public class User {
     private String username;
     private String password;
 
-    private String first;
-    private String last;
-
-    private String email;
-    private String phone;
+    @Embedded
+    private Profile profile;
 
     // default values
     private boolean active = false;
