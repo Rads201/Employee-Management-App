@@ -8,6 +8,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class UserRequestDto {
-    private CredentialsDto credentials;
+    private CredentialsRequestDto credentials;
     private ProfileDto profile;
+    private UserStateDto userState;
 }

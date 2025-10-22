@@ -11,12 +11,21 @@ Represents a standardized error response returned by the API when an exception o
 }
 ```
 
-### CredentialsDto
-Represents user login credentials. Password is omitted in this DTO for security reasons.
+### CredentialsResponseDto
+Represents credentials when returning user data from the API. Password is omitted for security.
 ```javascript
 {
     username: 'string',
     // password ommitted for security
+}
+```
+
+### CredentialsRequestDto
+Represents user login or registration credentials. Includes password because this is used for incoming requests.
+```javascript
+{
+    username: 'string',
+    password: 'string'      // Required for login/registration
 }
 ```
 
@@ -47,6 +56,7 @@ Used when creating or updating a user; contains credentials and profile informat
 {
     credentials: 'CredentialsDto',
     profile: 'ProfileDto'
+    userState: 'UserStateDto'
 }
 ```
 
@@ -57,7 +67,18 @@ Represents the full user data returned from the API, including ID and state.
     id: 'number',
     credentials: 'CredentialsDto',
     profile: 'ProfileDto'
-    state: 'UserStateDto'
+    userState: 'UserStateDto'
     // TODO: Add TeamDto, CompanyDto and AnnouncementDto?
 }
+```
+
+# Endpoint Documentation
+Documentation of all endpoints and their functionality.
+
+### `GET users`
+
+Returns a list of all `User` objects in the database. Related objects such as teams, companies, and announcements will be added later if needed.Each UserResponseDto always contains `credentials`, `profile`, and `userState`.
+#### Response
+``` Java
+['UserResponseDto']
 ```

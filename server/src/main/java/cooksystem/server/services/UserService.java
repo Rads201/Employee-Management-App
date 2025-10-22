@@ -1,5 +1,9 @@
 package cooksystem.server.services;
 
+import cooksystem.server.dtos.UserResponseDto;
+
+import java.util.List;
+
 public interface UserService {
-    // TODO: Implement later?
+    List<UserResponseDto> getAllUsers();
 }

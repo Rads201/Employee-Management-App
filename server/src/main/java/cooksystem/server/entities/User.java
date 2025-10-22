@@ -36,7 +36,13 @@ public class User {
             @AttributeOverride(name = "admin", column = @Column(name = "admin")),
             @AttributeOverride(name = "status", column = @Column(name = "status"))
     }) // do not override column names in database
-    private UserState userState;
+    /**
+     * Embeds the UserState with default values.
+     * - active = false until first login, then may reset after inactivity
+     * - admin = false
+     * - status = PENDING until first login, then JOINED
+     */
+    private UserState userState = new UserState();
 
     // many-to-many relationship with Team entity
     // user can be in multiple teams

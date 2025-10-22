@@ -7,6 +7,6 @@ import lombok.Setter;
 @NoArgsConstructor
 @Getter
 @Setter
-public class CredentialsDto {
+public class CredentialsResponseDto {
     private String username;
 }
