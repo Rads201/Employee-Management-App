@@ -3,6 +3,7 @@ package cooksystem.server.controllers;
 import cooksystem.server.dtos.ErrorResponseDto;
 import cooksystem.server.exceptions.AuthenticationException;
 import cooksystem.server.exceptions.BadRequestException;
+import cooksystem.server.exceptions.NotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -29,6 +30,16 @@ public class GlobalExceptionHandler {
                 authenticationException.getDetails()
         );
         return ResponseEntity.status(authenticationException.getStatus()).body(errorResponseDto);
+    }
+
+    @ExceptionHandler(NotFoundException.class)
+    public ResponseEntity<ErrorResponseDto> handleNotFoundExceptions(NotFoundException notFoundException){
+        ErrorResponseDto errorResponseDto = new ErrorResponseDto(
+                notFoundException.getStatus(),
+                notFoundException.getErrorCode(),
+                notFoundException.getDetails()
+        );
+        return ResponseEntity.status(notFoundException.getStatus()).body(errorResponseDto);
     }
 
     // TODO: Add more exceptions?

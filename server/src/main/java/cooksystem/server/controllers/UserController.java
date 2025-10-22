@@ -16,6 +16,18 @@ public class UserController {
     private final UserService userService;
 
     /**
+     * GET /users/{id}
+     * Returns user by id (admin only).
+     * Controller validates that user is logged in via session.
+     * Service handles admin check and business logic.
+     */
+    @GetMapping("/{id}")
+    public UserResponseDto getUser(@PathVariable Long id, HttpSession httpSession){
+        Long userId = getUserIdFromSession(httpSession);
+        return userService.getUser(id, userId);
+    }
+
+    /**
      * GET /users
      * Returns all users (admin only).
      * Controller validates that user is logged in via session.
@@ -23,9 +35,16 @@ public class UserController {
      */
     @GetMapping
     public List<UserResponseDto> getAllUsers(HttpSession httpSession){
+        Long userId = getUserIdFromSession(httpSession);
+        return userService.getAllUsers(userId);
+    }
+
+    /**
+     * Helper method: retrieves userId from session and validates login.
+     */
+    private Long getUserIdFromSession(HttpSession httpSession) {
         // Validate session: check if user is logged in
         Long userId = (Long) httpSession.getAttribute("userId");
-
         if (userId == null) {
             throw new AuthenticationException(
                     "Not logged in",
@@ -33,7 +52,6 @@ public class UserController {
                     "You must log in first"
             );
         }
-
-        return userService.getAllUsers(userId);
+        return userId;
     }
 }

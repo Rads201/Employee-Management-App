@@ -125,6 +125,17 @@ Invalidates the current user session. If no session exists, returns a message in
 
 ## /users
 
+#### `GET users/{id}`
+Returns a user by id.
+
+**Requires:** An active session. The logged-in user to have admin privileges.
+Each UserResponseDto contains `credentials`, `profile`, and `userState`. More to be added e.g `Company`, `Team`, `Announcement`.
+
+#### Response
+``` Java
+'UserResponseDto'
+```
+
 #### `GET users`
 Returns a list of all User objects in the database.
 
