@@ -1,19 +1,29 @@
 package cooksystem.server.controllers;
 
 import cooksystem.server.dtos.AnnouncementDto;
+import cooksystem.server.dtos.AnnouncementRequestDto;
+import cooksystem.server.services.AnnouncementService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
+import java.util.*;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/announcement")
+@RequestMapping("/announcements")
 public class AnnouncementController {
 
-    // @GetMapping
-    // public List<AnnouncementDto> getAnnouncements() {
-    // }
+    private AnnouncementService announcementService;
+
+    @GetMapping("/{id}")
+    public List<AnnouncementDto> getAnnouncements(@PathVariable Long id) throws Exception {
+        return announcementService.getAllAnnouncements(id);
+    }
+
+    @PostMapping("/{id}")
+    @ResponseStatus(HttpStatus.CREATED)
+    public AnnouncementDto createAnnouncement(@PathVariable Long id, @RequestBody AnnouncementRequestDto announcementRequestDto) throws Exception {
+        return announcementService.createAnnouncement(id, announcementRequestDto);
+    }
 }

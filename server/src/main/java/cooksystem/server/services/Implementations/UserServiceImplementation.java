@@ -105,7 +105,7 @@ public class UserServiceImplementation implements UserService {
      * id the ID of the user to find
      * the User entity if found
      */
-    private User findUser(Long id) {
+    public User findUser(Long id) {
         return userRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException(
                         "Target user not found",

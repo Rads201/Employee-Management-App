@@ -35,5 +35,5 @@ public class Company {
     // one-to-many relationship with Announcements entity
     // one Company can have many Announcements
     @OneToMany(mappedBy = "company", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Announcements> announcements = new ArrayList<>();
+    private List<Announcement> announcements = new ArrayList<>();
 }

@@ -8,6 +8,7 @@ import java.util.Set;
 @NoArgsConstructor
 @Data
 public class TeamRequestDto {
+    private Long authorId;
     private String name;
     private String description;
     private Set<Long> userIds;

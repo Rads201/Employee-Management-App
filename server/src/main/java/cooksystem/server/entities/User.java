@@ -67,5 +67,5 @@ public class User {
     // one-to-many relationship with Announcements entity
     // one User can have many Announcements
     @OneToMany(mappedBy = "author", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Announcements> announcements = new ArrayList<>();
+    private List<Announcement> announcements = new ArrayList<>();
 }
