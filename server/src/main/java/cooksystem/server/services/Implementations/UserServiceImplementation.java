@@ -2,8 +2,12 @@ package cooksystem.server.services.Implementations;
 
 import cooksystem.server.dtos.*;
 import cooksystem.server.entities.User;
+import cooksystem.server.entities.embaddables.Credentials;
+import cooksystem.server.entities.embaddables.Profile;
+import cooksystem.server.entities.embaddables.UserState;
 import cooksystem.server.exceptions.AuthenticationException;
 import cooksystem.server.exceptions.NotFoundException;
+import cooksystem.server.exceptions.BadRequestException;
 import cooksystem.server.mappers.UserMapper;
 import cooksystem.server.repositories.UserRepository;
 import cooksystem.server.services.UserService;
@@ -35,6 +39,65 @@ public class UserServiceImplementation implements UserService {
     public List<UserResponseDto> getAllUsers(Long userId) {
         findAdminUser(userId); // Validate requesting user is admin
         return userMapper.entitiesToDtos(userRepository.findAll());
+    }
+
+    /**
+     * Create new user
+     * Returns a user dto.
+     */
+    @Override
+    public UserResponseDto createUser(UserRequestDto userRequestDto, Long userId) {
+        findAdminUser(userId);
+
+        // Validate required fields - is Admin defaults to false
+        if (userRequestDto == null
+                || userRequestDto.getProfile() == null
+                || userRequestDto.getCredentials() == null
+                || userRequestDto.getCredentials().getEmail() == null
+                || userRequestDto.getCredentials().getPassword() == null) {
+            throw new BadRequestException(
+                    "Invalid user data",
+                    "INVALID_REQUEST",
+                    "First name, last name, email, password and phone are required"
+            );
+        }
+
+        // Create new user and set defaults
+        User newUser = new User();
+
+        // --- Profile ---
+        Profile profile = new Profile();
+        profile.setFirst(userRequestDto.getProfile().getFirst());
+        profile.setLast(userRequestDto.getProfile().getLast());
+        profile.setPhone(userRequestDto.getProfile().getPhone());
+        newUser.setProfile(profile);
+
+        // --- Credentials ---
+        Credentials credentials = new Credentials();
+        credentials.setEmail(userRequestDto.getCredentials().getEmail());
+
+        // Generate default username: first + last + last4(phone)
+        String first = profile.getFirst().toLowerCase();
+        String last = profile.getLast().toLowerCase();
+        String phone = profile.getPhone().replaceAll("\\D", ""); // keep digits only
+        String last4 = phone.substring(Math.max(0, phone.length() - 4));
+        String username = first + last + last4;
+
+        credentials.setUsername(username);
+        credentials.setPassword(userRequestDto.getCredentials().getPassword());
+        newUser.setCredentials(credentials);
+
+        // --- UserState ---
+        UserState state = new UserState();
+        state.setAdmin(userRequestDto.getUserState() != null
+                && userRequestDto.getUserState().isAdmin());
+        // active=false, status=PENDING by default
+        newUser.setUserState(state);
+
+        // Save and return response
+        User savedUser = userRepository.save(newUser);
+        return userMapper.entityToDto(savedUser);
+
     }
 
     /**

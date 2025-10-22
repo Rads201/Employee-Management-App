@@ -146,3 +146,14 @@ Each UserResponseDto contains `credentials`, `profile`, and `userState`. More to
 ``` Java
 ['UserResponseDto']
 ```
+
+#### `POST users`
+Creates new user and Returns the created User object in the database.
+
+**Requires:** An active session. The logged-in user to have admin privileges.
+Each UserResponseDto contains `credentials`, `profile`, and `userState`. More to be added e.g `Company`, `Team`, `Announcement`.
+
+#### Response
+``` Java
+'UserResponseDto'
+```

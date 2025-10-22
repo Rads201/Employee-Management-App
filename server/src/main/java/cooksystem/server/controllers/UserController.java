@@ -40,6 +40,19 @@ public class UserController {
     }
 
     /**
+     * POST /users
+     * Creates user (admin only).
+     * Returns user dto from database
+     * Controller validates that user is logged in via session.
+     * Service handles admin check and business logic.
+     */
+    @PostMapping
+    public UserResponseDto createUser(@RequestBody UserRequestDto userRequestDto, HttpSession httpSession){
+        Long userId = getUserIdFromSession(httpSession);
+        return userService.createUser(userRequestDto, userId);
+    }
+
+    /**
      * Helper method: retrieves userId from session and validates login.
      */
     private Long getUserIdFromSession(HttpSession httpSession) {
