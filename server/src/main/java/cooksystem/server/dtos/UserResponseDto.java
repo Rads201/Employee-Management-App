@@ -9,7 +9,7 @@ import lombok.Setter;
 @Setter
 public class UserResponseDto {
     private Long id;
-    private CredentialsResponseDto credentials;
+    private UserCredentialsDto credentials;
     private ProfileDto profile;
     private UserStateDto userState;
     // TODO: Add TeamDto and CompanyDto?

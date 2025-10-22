@@ -14,6 +14,5 @@ import lombok.Setter;
 public class Profile {
     private String first;
     private String last;
-    private String email;
     private String phone;
 }

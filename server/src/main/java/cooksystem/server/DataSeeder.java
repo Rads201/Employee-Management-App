@@ -20,21 +20,21 @@ public class DataSeeder implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         User richard = new User();
-        richard.setCredentials(new Credentials("richardmaliyetu", "password1"));
-        richard.setProfile(new Profile("Richard", "Maliyetu", "richard.maliyetu@example.com", "5555555555"));
+        richard.setCredentials(new Credentials("richardmaliyetu", "password1", "richard.maliyetu@example.com"));
+        richard.setProfile(new Profile("Richard", "Maliyetu", "5555555555"));
         UserState richardState = new UserState();
         richardState.setAdmin(true);
         richardState.setStatus(UserState.Status.JOINED);
         richard.setUserState(richardState);
 
         User orson = new User();
-        orson.setCredentials(new Credentials("orsonjiang", "password2"));
-        orson.setProfile(new Profile("Orson", "Jiang", "orson.jiang@example.com", "6666666666"));
+        orson.setCredentials(new Credentials("orsonjiang", "password2", "orson.jiang@example.com"));
+        orson.setProfile(new Profile("Orson", "Jiang", "6666666666"));
         // default userState applies (active=false, admin=false, status=PENDING)
 
         User randy = new User();
-        randy.setCredentials(new Credentials("randyli", "password3"));
-        randy.setProfile(new Profile("Randy", "Li", "randy.li@example.com", "7777777777"));
+        randy.setCredentials(new Credentials("randyli", "password3", "randy.li@example.com"));
+        randy.setProfile(new Profile("Randy", "Li", "7777777777"));
         UserState randyState = new UserState();
         randyState.setStatus(UserState.Status.JOINED); // override status
         randy.setUserState(randyState);

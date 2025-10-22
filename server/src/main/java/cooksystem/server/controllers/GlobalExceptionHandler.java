@@ -1,6 +1,7 @@
 package cooksystem.server.controllers;
 
 import cooksystem.server.dtos.ErrorResponseDto;
+import cooksystem.server.exceptions.AuthenticationException;
 import cooksystem.server.exceptions.BadRequestException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,7 +18,17 @@ public class GlobalExceptionHandler {
                 badRequestException.getErrorCode(),
                 badRequestException.getDetails()
         );
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponseDto);
+        return ResponseEntity.status(badRequestException.getStatus()).body(errorResponseDto);
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ErrorResponseDto> handleAuthenticationExceptions(AuthenticationException authenticationException){
+        ErrorResponseDto errorResponseDto = new ErrorResponseDto(
+                authenticationException.getStatus(),
+                authenticationException.getErrorCode(),
+                authenticationException.getDetails()
+        );
+        return ResponseEntity.status(authenticationException.getStatus()).body(errorResponseDto);
     }
 
     // TODO: Add more exceptions?

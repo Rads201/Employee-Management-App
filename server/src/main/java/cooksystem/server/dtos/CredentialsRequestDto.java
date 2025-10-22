@@ -10,4 +10,5 @@ import lombok.Setter;
 public class CredentialsRequestDto {
     private String username;
     private String password;
+    private String email;
 }

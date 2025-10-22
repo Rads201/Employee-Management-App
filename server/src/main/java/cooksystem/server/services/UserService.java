@@ -1,9 +1,9 @@
 package cooksystem.server.services;
 
-import cooksystem.server.dtos.UserResponseDto;
+import cooksystem.server.dtos.*;
 
 import java.util.List;
 
 public interface UserService {
-    List<UserResponseDto> getAllUsers();
+    List<UserResponseDto> getAllUsers(Long userId);
 }

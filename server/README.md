@@ -11,11 +11,33 @@ Represents a standardized error response returned by the API when an exception o
 }
 ```
 
-### CredentialsResponseDto
+### LogoutResponseDto
+Represents a standardized logout response returned by the API.
+```javascript
+{
+    message: 'string',
+    success: 'boolean'
+}
+```
+
+### UserCredentialsDto
 Represents credentials when returning user data from the API. Password is omitted for security.
 ```javascript
 {
     username: 'string',
+    email: 'string',
+    // password ommitted for security
+}
+```
+
+### CredentialsResponseDto
+Represents credentials when returning auth data from the API. Password is omitted for security.
+```javascript
+{
+    id: 'number',
+    username: 'string',
+    email: 'string',
+    admin: 'boolean'
     // password ommitted for security
 }
 ```
@@ -25,6 +47,7 @@ Represents user login or registration credentials. Includes password because thi
 ```javascript
 {
     username: 'string',
+    email: 'string'
     password: 'string'      // Required for login/registration
 }
 ```
@@ -35,7 +58,6 @@ Contains the personal information of a user.
 {
     first: 'string',
     last: 'string',
-    email: 'string',
     phone: 'string'
 }
 ```
@@ -65,7 +87,7 @@ Represents the full user data returned from the API, including ID and state.
 ```javascript
 {
     id: 'number',
-    credentials: 'CredentialsDto',
+    credentials: 'UserCredentialsDto',
     profile: 'ProfileDto'
     userState: 'UserStateDto'
     // TODO: Add TeamDto, CompanyDto and AnnouncementDto?
@@ -75,9 +97,40 @@ Represents the full user data returned from the API, including ID and state.
 # Endpoint Documentation
 Documentation of all endpoints and their functionality.
 
-### `GET users`
+## /auth
+#### `POST auth/login`
+Authenticates a user using either username or email and password.
+- If successful:
+    - Invalidates any previous session.
+    - Creates a new secure HTTP session.
+    - Stores the user’s id and isAdmin status in the session. 
+    - Returns basic user information (no password).
 
-Returns a list of all `User` objects in the database. Related objects such as teams, companies, and announcements will be added later if needed.Each UserResponseDto always contains `credentials`, `profile`, and `userState`.
+#### Request
+``` Java
+'CredentialsRequestDto'
+```
+
+#### Response
+``` Java
+'CredentialsResponseDto'
+```
+
+#### `POST auth/logout`
+Invalidates the current user session. If no session exists, returns a message indicating that the user is not logged in.
+#### Response
+``` Java
+'LogoutResponseDto'
+```
+
+## /users
+
+#### `GET users`
+Returns a list of all User objects in the database.
+
+**Requires:** An active session. The logged-in user to have admin privileges.
+Each UserResponseDto contains `credentials`, `profile`, and `userState`. More to be added e.g `Company`, `Team`, `Announcement`.
+
 #### Response
 ``` Java
 ['UserResponseDto']

@@ -16,6 +16,7 @@ import java.util.Objects;
 public class Credentials {
     private String username;
     private String password;
+    private String email;
 
     @Override
     public boolean equals(Object other){
@@ -23,11 +24,12 @@ public class Credentials {
         if (other == null || getClass() != other.getClass()) return false;
         Credentials otherCredentials = (Credentials) other;
         return Objects.equals(username, otherCredentials.username)
+                && Objects.equals(email, otherCredentials.email)
                 && Objects.equals(password, otherCredentials.password);
     }
 
     @Override
     public int hashCode(){
-        return Objects.hash(username, password);
+        return Objects.hash(username, email, password);
     }
 }

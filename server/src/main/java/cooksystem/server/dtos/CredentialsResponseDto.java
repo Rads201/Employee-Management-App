@@ -8,5 +8,8 @@ import lombok.Setter;
 @Getter
 @Setter
 public class CredentialsResponseDto {
+    private Long id;
     private String username;
+    private String email;
+    private boolean admin;
 }
