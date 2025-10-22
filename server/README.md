@@ -90,9 +90,66 @@ Represents the full user data returned from the API, including ID and state.
     credentials: 'UserCredentialsDto',
     profile: 'ProfileDto'
     userState: 'UserStateDto'
-    // TODO: Add TeamDto, CompanyDto and AnnouncementDto?
 }
 ```
+
+### CompanyDto
+Represents the full company data returned from the API
+```javascript
+ {
+    id: 'number', 
+    name: 'string', 
+    description: 'string', 
+    teams: [TeamDto], 		// list of teams in the company
+    users: [UserRequestDto]	// list of users in the company
+ }
+```
+
+### AnnouncementRequestDto
+Used when creating an announcement
+```javascript
+ {
+    authorId: 'number', 
+    title: 'string', 
+    message: 'string'
+ }
+```
+
+### AnnouncementDto
+Represents the full announcement data returned from the API
+```javascript
+ {
+    id: 'number',
+    data: 'string', 	// frontend sends a string in this format: new Date().toISOString() 
+    title: 'string', 
+    message: 'string', 
+    author: 'UserRequestDto', 
+    company: 'CompanyDto'
+ }
+```
+
+### TeamRequestDto
+Used when creating a team
+```javascript
+ {
+    authorId: 'number', 
+    name: 'string', 		// team name
+    description: 'string', 
+    userIds: [number]		// list of ids of the users on the team
+ }
+```
+
+### TeamDto
+Represents the full team data returned from the API
+```javascript
+ {
+    id: 'number', 
+    name: 'string', 		// team name
+    description: 'string', 
+    users: [UserRequestDto]	// list of users on the team
+ }
+```
+
 
 # Endpoint Documentation
 Documentation of all endpoints and their functionality.
@@ -101,10 +158,10 @@ Documentation of all endpoints and their functionality.
 #### `POST auth/login`
 Authenticates a user using either username or email and password.
 - If successful:
-    - Invalidates any previous session.
-    - Creates a new secure HTTP session.
-    - Stores the user’s id and isAdmin status in the session. 
-    - Returns basic user information (no password).
+  - Invalidates any previous session.
+  - Creates a new secure HTTP session.
+  - Stores the user’s id and isAdmin status in the session.
+  - Returns basic user information (no password).
 
 #### Request
 ``` Java
@@ -156,4 +213,50 @@ Each UserResponseDto contains `credentials`, `profile`, and `userState`. More to
 #### Response
 ``` Java
 'UserResponseDto'
+```
+
+## /announcments
+
+### `GET announcements/{id}`
+Returns all the announcements from {id} company
+
+### Response
+``` Java
+['AnnouncementDto']
+```
+
+### `POST announcements/{id}`
+Creates a new announcement and returns the created Announcement object in the database
+
+### Request
+``` Java
+'AnnouncementRequestDto' in the @RequestBody
+```
+
+### Response
+``` Java
+'AnnouncementDto'
+```
+
+## /teams
+
+### `GET teams/{id}`
+Returns all the teams from {id} company
+
+### Response
+``` Java
+['TeamDto']
+```
+
+### `POST teams/{id}`
+Creates a new team and returns the created Team object in the database
+
+### Request
+``` Java
+'TeamRequestDto' in the @RequestBody
+```
+
+### Response
+``` Java
+'TeamDto'
 ```
