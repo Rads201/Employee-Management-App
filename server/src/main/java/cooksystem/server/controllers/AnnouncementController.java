@@ -14,7 +14,7 @@ import java.util.*;
 @RequestMapping("/announcements")
 public class AnnouncementController {
 
-    private AnnouncementService announcementService;
+    private final AnnouncementService announcementService;
 
     @GetMapping("/{companyId}")
     public List<AnnouncementDto> getAnnouncements(@PathVariable Long companyId) throws Exception {

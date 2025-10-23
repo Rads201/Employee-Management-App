@@ -25,13 +25,13 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class TeamServiceImplementation implements TeamService {
 
-    private CompanyService companyService;
-    private UserService userService;
+    private final CompanyService companyService;
+    private final UserService userService;
 
-    private TeamMapper teamMapper;
+    private final TeamMapper teamMapper;
 
-    private TeamRepository teamRepository;
-    private UserRepository userRepository;
+    private final TeamRepository teamRepository;
+    private final UserRepository userRepository;
 
     @Override
     public List<TeamDto> getAllTeams(Long id) throws Exception {

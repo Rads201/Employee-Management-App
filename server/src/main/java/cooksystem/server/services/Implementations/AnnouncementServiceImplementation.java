@@ -20,12 +20,12 @@ import java.util.*;
 @RequiredArgsConstructor
 public class AnnouncementServiceImplementation implements AnnouncementService {
 
-    private CompanyService companyService;
+    private final CompanyService companyService;
 
-    private AnnouncementRepository announcementRepository;
-    private UserRepository userRepository;
+    private final AnnouncementRepository announcementRepository;
+    private final UserRepository userRepository;
 
-    private AnnouncementMapper announcementMapper;
+    private final AnnouncementMapper announcementMapper;
 
     @Override
     public List<AnnouncementDto> getAllAnnouncements(Long id) throws Exception {

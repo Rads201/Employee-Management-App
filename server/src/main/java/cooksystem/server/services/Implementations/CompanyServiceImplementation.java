@@ -18,8 +18,8 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class CompanyServiceImplementation implements CompanyService {
 
-    private CompanyRepository companyRepository;
-    private CompanyMapper companyMapper;
+    private final CompanyRepository companyRepository;
+    private final CompanyMapper companyMapper;
 
     @Override
     public List<CompanyDto> getAllCompanies() {

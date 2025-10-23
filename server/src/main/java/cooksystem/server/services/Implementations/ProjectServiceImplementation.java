@@ -21,12 +21,12 @@ import java.util.*;
 @RequiredArgsConstructor
 public class ProjectServiceImplementation implements ProjectService {
 
-    private CompanyService companyService;
-    private TeamService teamService;
+    private final CompanyService companyService;
+    private final TeamService teamService;
 
-    private ProjectRepository projectRepository;
+    private final ProjectRepository projectRepository;
 
-    private ProjectMapper projectMapper;
+    private final ProjectMapper projectMapper;
 
     @Override
     public List<ProjectDto> getAllProjects(Long companyId, Long teamId) throws Exception {

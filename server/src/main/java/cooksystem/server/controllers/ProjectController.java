@@ -14,7 +14,7 @@ import java.util.*;
 @RequestMapping("/projects")
 public class ProjectController {
 
-    private ProjectService projectService;
+    private final ProjectService projectService;
 
     @GetMapping("/{companyId}/{teamId}")
     public List<ProjectDto> getProjects(@PathVariable Long companyId, @PathVariable Long teamId) throws Exception {

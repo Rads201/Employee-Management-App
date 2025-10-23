@@ -14,7 +14,7 @@ import java.util.List;
 @RequestMapping("/teams")
 public class TeamController {
 
-    private TeamService teamService;
+    private final TeamService teamService;
 
     @GetMapping("/{companyId}")
     public List<TeamDto> getTeams(@PathVariable Long companyId) throws Exception {
