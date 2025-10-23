@@ -16,14 +16,14 @@ public class TeamController {
 
     private TeamService teamService;
 
-    @GetMapping("/{id}")
-    public List<TeamDto> getTeams(@PathVariable Long id) throws Exception {
-        return teamService.getAllTeams(id);
+    @GetMapping("/{companyId}")
+    public List<TeamDto> getTeams(@PathVariable Long companyId) throws Exception {
+        return teamService.getAllTeams(companyId);
     }
 
-    @PostMapping("/{id}")
+    @PostMapping("/{companyId}")
     @ResponseStatus(HttpStatus.CREATED)
-    public TeamDto createTeam(@PathVariable Long id, @RequestBody TeamRequestDto teamRequestDto) throws Exception {
-        return teamService.createTeam(id, teamRequestDto);
+    public TeamDto createTeam(@PathVariable Long companyId, @RequestBody TeamRequestDto teamRequestDto) throws Exception {
+        return teamService.createTeam(companyId, teamRequestDto);
     }
 }

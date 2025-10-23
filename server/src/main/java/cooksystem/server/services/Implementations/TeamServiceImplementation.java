@@ -6,6 +6,7 @@ import cooksystem.server.entities.Company;
 import cooksystem.server.entities.Team;
 import cooksystem.server.entities.User;
 import cooksystem.server.exceptions.BadRequestException;
+import cooksystem.server.exceptions.NotFoundException;
 import cooksystem.server.mappers.TeamMapper;
 import cooksystem.server.repositories.TeamRepository;
 import cooksystem.server.repositories.UserRepository;
@@ -72,5 +73,14 @@ public class TeamServiceImplementation implements TeamService {
         team.setCompany(company);
         team.setUsers(users);
         return teamMapper.entityToDto(teamRepository.saveAndFlush(team));
+    }
+
+    @Override
+    public Team findTeam(Long id) {
+        Optional<Team> team = teamRepository.findById(id);
+        if (team.isEmpty()) {
+            throw new NotFoundException("A team with the provided id does not exist.");
+        }
+        return team.get();
     }
 }

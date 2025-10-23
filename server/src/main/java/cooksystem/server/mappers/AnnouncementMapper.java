@@ -9,7 +9,7 @@ import cooksystem.server.entities.Announcement;
 
 import java.util.*;
 
-@Mapper(componentModel = "spring", uses = {UserMapper.class})
+@Mapper(componentModel = "spring", uses = {AnnouncementMapper.class})
 public interface AnnouncementMapper {
 
     AnnouncementDto entityToDto(Announcement announcement);

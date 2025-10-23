@@ -1,8 +1,12 @@
 package cooksystem.server.mappers;
 
+import cooksystem.server.dtos.CompanyDto;
+import cooksystem.server.entities.Company;
 import org.mapstruct.Mapper;
 
-@Mapper(componentModel = "spring", uses = {UserMapper.class})
-public interface CompanyMapper {
+import java.util.*;
 
+@Mapper(componentModel = "spring", uses = {CompanyMapper.class})
+public interface CompanyMapper {
+    List<CompanyDto> entitiesToDtos(List<Company> companies);
 }

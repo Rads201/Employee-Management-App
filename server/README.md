@@ -150,6 +150,28 @@ Represents the full team data returned from the API
  }
 ```
 
+### ProjectRequestDto
+Used to create and edit a project
+```javascript
+ { 
+    name: 'string', 
+    description: 'string', 
+    active: 'boolean' 		
+ }
+```
+
+### ProjectDto
+Represents the full project data returned from the API
+```javascript
+ {
+    id: 'number', 
+    name: 'string', 	    // project name
+    description: 'string', 
+    active: 'boolean', 
+    team: 'TeamDto'         // team that the project belongs to
+ }
+```
+
 
 # Endpoint Documentation
 Documentation of all endpoints and their functionality.
@@ -215,17 +237,27 @@ Each UserResponseDto contains `credentials`, `profile`, and `userState`. More to
 'UserResponseDto'
 ```
 
-## /announcments
+## /companies
 
-### `GET announcements/{id}`
-Returns all the announcements from {id} company
+### `GET companies`
+Returns all companies
+
+### Response
+``` Java
+['CompanyDto']
+```
+
+## /announcements
+
+### `GET announcements/{companyId}`
+Returns all the announcements from {companyId} company
 
 ### Response
 ``` Java
 ['AnnouncementDto']
 ```
 
-### `POST announcements/{id}`
+### `POST announcements/{companyId}`
 Creates a new announcement and returns the created Announcement object in the database
 
 ### Request
@@ -240,15 +272,15 @@ Creates a new announcement and returns the created Announcement object in the da
 
 ## /teams
 
-### `GET teams/{id}`
-Returns all the teams from {id} company
+### `GET teams/{companyId}`
+Returns all the teams from {companyId} company
 
 ### Response
 ``` Java
 ['TeamDto']
 ```
 
-### `POST teams/{id}`
+### `POST teams/{companyId}`
 Creates a new team and returns the created Team object in the database
 
 ### Request
@@ -259,4 +291,40 @@ Creates a new team and returns the created Team object in the database
 ### Response
 ``` Java
 'TeamDto'
+```
+
+## /projects
+
+### `GET projects/{companyId}/{teamId}`
+Returns all projects in team {teamId} in company {companyId}
+
+### Response
+``` Java
+['ProjectDto']
+```
+
+### `POST projects/{companyId}/{teamId}`
+Creates a new project and returns the created Project object in the database
+
+### Request
+``` Java
+'ProjectRequestDto' in the @RequestBody
+```
+
+### Response
+``` Java
+'ProjectDto'
+```
+
+### `PATCH projects/{companyId}/{teamId}/{projectId}/`
+Edits project {projectId}, saves it in the database and returns it
+
+### Request
+``` Java
+'ProjectRequestDto' in the @RequestBody
+```
+
+### Response
+``` Java
+['ProjectDto']
 ```
