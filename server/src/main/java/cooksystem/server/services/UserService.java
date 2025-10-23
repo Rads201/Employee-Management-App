@@ -10,4 +10,5 @@ public interface UserService {
     List<UserResponseDto> getAllUsers(Long userId);
     UserResponseDto createUser(UserRequestDto userRequestDto, Long userId);
     User findUser(Long id);
+    List<UserResponseDto> getUsersByCompany(Long CompanyId, Long userId);
 }

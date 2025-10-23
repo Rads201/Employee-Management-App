@@ -215,6 +215,14 @@ Each UserResponseDto contains `credentials`, `profile`, and `userState`. More to
 'UserResponseDto'
 ```
 
+#### `GET users/companies/{companyId}`
+Returns all users belonging to a specific company.
+
+#### Response
+``` Java
+[UserResponseDto]
+```
+
 #### `GET users`
 Returns a list of all User objects in the database.
 

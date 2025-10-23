@@ -40,6 +40,18 @@ public class UserController {
     }
 
     /**
+     * GET /users/company/{companyId}
+     * Returns all users in a company (admin only).
+     * Controller validates that user is logged in via session.
+     * Service handles admin check and business logic.
+     */
+    @GetMapping("/company/{companyId}")
+    public List<UserResponseDto> getUsersByCompany(@PathVariable Long companyId, HttpSession httpSession){
+        Long userId = getUserIdFromSession(httpSession);
+        return userService.getUsersByCompany(companyId, userId);
+    }
+
+    /**
      * POST /users
      * Creates user (admin only).
      * Returns user dto from database

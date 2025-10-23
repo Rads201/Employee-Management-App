@@ -9,6 +9,7 @@ import cooksystem.server.exceptions.AuthenticationException;
 import cooksystem.server.exceptions.NotFoundException;
 import cooksystem.server.exceptions.BadRequestException;
 import cooksystem.server.mappers.UserMapper;
+import cooksystem.server.repositories.CompanyRepository;
 import cooksystem.server.repositories.UserRepository;
 import cooksystem.server.services.UserService;
 import lombok.RequiredArgsConstructor;
@@ -21,6 +22,7 @@ import java.util.List;
 public class UserServiceImplementation implements UserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
+    private final CompanyRepository companyRepository;
 
     /**
      * Returns a user by id (only for admins).
@@ -112,6 +114,38 @@ public class UserServiceImplementation implements UserService {
                         "USER_NOT_FOUND",
                         "The user with the given id does not exist"
                 ));
+    }
+
+    /**
+     * Returns a list of all users in a company (only for admins).
+     */
+    @Override
+    public List<UserResponseDto> getUsersByCompany(Long companyId, Long userId) {
+        // Validate admin user
+        findAdminUser(userId);
+
+        // Check if the company exists
+        boolean companyExists = companyRepository.existsById(companyId);
+        if (!companyExists) {
+            throw new NotFoundException(
+                    "Company not found",
+                    "COMPANY_NOT_FOUND",
+                    "The company with ID " + companyId + " does not exist"
+            );
+        }
+
+        // Find all users in the given company
+        List<User> users = userRepository.findByCompanies_Id(companyId);
+
+        if (users.isEmpty()) {
+            throw new NotFoundException(
+                    "No users found for this company",
+                    "NO_USERS_IN_COMPANY",
+                    "The company with ID " + companyId + " has no registered users"
+            );
+        }
+
+        return userMapper.entitiesToDtos(users);
     }
 
     /**
