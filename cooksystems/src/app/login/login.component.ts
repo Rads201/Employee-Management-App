@@ -39,7 +39,7 @@ export class LoginComponent {
     }).subscribe({
       next: (response) => {
         console.log('Login successful:', response);
-        this.router.navigate(['/']);
+        this.router.navigate(['/select-company']);
       },
       error: (error) => {
         console.error('Login failed:', error);
