@@ -162,6 +162,9 @@ public class DataSeeder implements CommandLineRunner {
             User orson = users.stream().filter(u -> u.getCredentials().getUsername().equals("orsonjiang")).findFirst().orElseThrow();
             User randy = users.stream().filter(u -> u.getCredentials().getUsername().equals("randyli")).findFirst().orElseThrow();
             User alice = users.stream().filter(u -> u.getCredentials().getUsername().equals("alicebrown")).findFirst().orElseThrow();
+            User sarah = users.stream().filter(u -> u.getCredentials().getUsername().equals("sarahchen")).findFirst().orElseThrow();
+            User michael = users.stream().filter(u -> u.getCredentials().getUsername().equals("michaelsmith")).findFirst().orElseThrow();
+            User jennifer = users.stream().filter(u -> u.getCredentials().getUsername().equals("jenniferwang")).findFirst().orElseThrow();
 
             // FedEx Announcements
             Announcement fedex1 = new Announcement();
@@ -200,7 +203,7 @@ public class DataSeeder implements CommandLineRunner {
             cook2.setTitle("New Client Onboarding");
             cook2.setMessage("Welcome to our newest client partnership! We're excited to announce we'll be working with a Fortune 500 tech company starting next month. More details to follow.");
             cook2.setCompany(cookSystems);
-            cook2.setAuthor(alice);
+            cook2.setAuthor(orson);
 
             // UberEats Announcements
             Announcement uber1 = new Announcement();
@@ -213,7 +216,7 @@ public class DataSeeder implements CommandLineRunner {
             uber2.setTitle("Restaurant Partner Expansion");
             uber2.setMessage("We've added 50+ new restaurant partners in your area! Check out the new options and help us spread the word to customers.");
             uber2.setCompany(uberEats);
-            uber2.setAuthor(alice);
+            uber2.setAuthor(jennifer);
 
             // Happy Soft Announcements
             Announcement happy1 = new Announcement();
