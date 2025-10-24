@@ -59,9 +59,11 @@ public class UserController {
      * Service handles admin check and business logic.
      */
     @PostMapping
-    public UserResponseDto createUser(@RequestBody UserRequestDto userRequestDto, HttpSession httpSession){
+    public UserResponseDto createUser(@RequestBody UserRequestDto userRequestDto,
+                                     @RequestParam Long companyId,
+                                     HttpSession httpSession){
         Long userId = getUserIdFromSession(httpSession);
-        return userService.createUser(userRequestDto, userId);
+        return userService.createUser(userRequestDto, companyId, userId);
     }
 
     /**

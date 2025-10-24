@@ -23,7 +23,7 @@ interface DialogData {
     MatFormFieldModule,
     MatInputModule,
     MatButtonModule,
-    MatSelectModule
+    MatSelectModule,
   ],
   templateUrl: './add-user-modal.component.html',
 })
@@ -48,7 +48,14 @@ export class AddUserModalComponent {
     this.errorMessage = '';
 
     // Validation
-    if (!this.firstName || !this.lastName || !this.email || !this.phone || !this.password || !this.confirmPassword) {
+    if (
+      !this.firstName ||
+      !this.lastName ||
+      !this.email ||
+      !this.phone ||
+      !this.password ||
+      !this.confirmPassword
+    ) {
       this.errorMessage = 'Please fill in all fields.';
       return;
     }
@@ -58,26 +65,47 @@ export class AddUserModalComponent {
       return;
     }
 
+    // Validate phone has at least 10 digits
+    const phoneDigits = this.phone.replace(/\D/g, '');
+    if (phoneDigits.length < 10) {
+      this.errorMessage = 'Phone number must have at least 10 digits.';
+      return;
+    }
+
     this.isSubmitting = true;
+
+    // Generate username: firstname + lastname + last 4 digits of phone
+    const last4Digits = phoneDigits.slice(-4);
+    const username = `${this.firstName}${this.lastName}${last4Digits}`;
 
     const newUser: UserRequestDto = {
       credentials: {
-        username: this.email,
-        password: this.password
+        username: username,
+        password: this.password,
+        email: this.email,
       },
       profile: {
         first: this.firstName,
         last: this.lastName,
-        phone: this.phone
+        phone: this.phone,
       },
       userState: {
         active: true,
         admin: this.isAdmin,
-        status: 'PENDING'
-      }
+        status: 'PENDING',
+      },
     };
 
-    this.userService.createUser(newUser).subscribe({
+    // Get companyId from localStorage
+    const companyIdStr = localStorage.getItem('selectedCompanyId');
+    if (!companyIdStr) {
+      this.errorMessage = 'No company selected. Please select a company first.';
+      this.isSubmitting = false;
+      return;
+    }
+    const companyId = parseInt(companyIdStr, 10);
+
+    this.userService.createUser(newUser, companyId).subscribe({
       next: (user) => {
         this.isSubmitting = false;
         this.dialogRef.close(true);
@@ -86,7 +114,7 @@ export class AddUserModalComponent {
         console.error('Failed to create user:', error);
         this.errorMessage = 'Failed to create user. Please try again.';
         this.isSubmitting = false;
-      }
+      },
     });
   }
 

@@ -28,7 +28,7 @@ export class UserService {
     return this.apiService.get<UserResponseDto[]>(`/users/company/${companyId}`);
   }
 
-  createUser(user: UserRequestDto): Observable<UserResponseDto> {
-    return this.apiService.post<UserResponseDto>('/users', user);
+  createUser(user: UserRequestDto, companyId: number): Observable<UserResponseDto> {
+    return this.apiService.post<UserResponseDto>(`/users?companyId=${companyId}`, user);
   }
 }

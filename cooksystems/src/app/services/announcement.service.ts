@@ -17,6 +17,7 @@ export interface UserStateDto {
 export interface CredentialsRequestDto {
   username: string;
   password: string;
+  email: string;
 }
 
 export interface UserCredentialsDto {
