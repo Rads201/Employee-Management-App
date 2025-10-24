@@ -13,6 +13,7 @@ interface DialogData {
   teamId: number;
   project: ProjectDto;
   userId: number;
+  isAdmin: boolean;
 }
 
 @Component({
@@ -35,6 +36,7 @@ export class EditProjectModalComponent implements OnInit {
   active: boolean = true;
   errorMessage: string = '';
   isSubmitting: boolean = false;
+  isAdmin: boolean = false;
 
   constructor(
     private dialogRef: MatDialogRef<EditProjectModalComponent>,
@@ -47,6 +49,7 @@ export class EditProjectModalComponent implements OnInit {
     this.projectName = this.data.project.name;
     this.description = this.data.project.description;
     this.active = this.data.project.active;
+    this.isAdmin = this.data.isAdmin;
   }
 
   onSubmit(): void {

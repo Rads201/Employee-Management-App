@@ -68,7 +68,12 @@ export class Projects implements OnInit {
 
     this.projectService.getAllProjects(this.companyId, this.teamId).subscribe({
       next: (projects) => {
-        this.projects = projects;
+        // Filter out inactive projects for non-admin users
+        if (this.isAdmin) {
+          this.projects = projects;
+        } else {
+          this.projects = projects.filter(project => project.active);
+        }
         this.isLoading = false;
       },
       error: (error) => {
@@ -105,7 +110,8 @@ export class Projects implements OnInit {
         companyId: this.companyId,
         teamId: this.teamId,
         project: project,
-        userId: this.userId
+        userId: this.userId,
+        isAdmin: this.isAdmin
       }
     });
 

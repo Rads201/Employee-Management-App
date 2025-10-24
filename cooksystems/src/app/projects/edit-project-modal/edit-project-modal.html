@@ -39,8 +39,8 @@
       ></textarea>
     </div>
 
-    <!-- Active Status -->
-    <div>
+    <!-- Active Status (Admin Only) -->
+    <div *ngIf="isAdmin">
       <label class="block text-blue-900 text-sm font-semibold mb-2">Active?</label>
       <select
         [(ngModel)]="active"
