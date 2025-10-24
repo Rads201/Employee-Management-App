@@ -52,7 +52,6 @@
             <p class="text-blue-900">{{ project.description }}</p>
           </div>
           <button
-            *ngIf="isAdmin"
             (click)="openEditModal(project)"
             class="ml-4 px-6 py-2 bg-teal-500 hover:bg-teal-600 text-white font-semibold rounded transition-colors">
             Edit
