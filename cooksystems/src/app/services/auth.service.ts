@@ -13,6 +13,7 @@ export interface LoginResponse {
   username: string;
   email: string;
   admin: boolean;
+  companyId?: number; // Optional: Company ID for non-admin users
 }
 
 @Injectable({

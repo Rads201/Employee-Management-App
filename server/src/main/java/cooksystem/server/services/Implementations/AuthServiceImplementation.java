@@ -52,6 +52,11 @@ public class AuthServiceImplementation implements AuthService {
         credentialsResponseDto.setEmail(user.getCredentials().getEmail());
         credentialsResponseDto.setAdmin(user.getUserState().isAdmin());
 
+        // For non-admin users, include their company ID (first company they belong to)
+        if (!user.getUserState().isAdmin() && !user.getCompanies().isEmpty()) {
+            credentialsResponseDto.setCompanyId(user.getCompanies().iterator().next().getId());
+        }
+
         return credentialsResponseDto;
     }
 

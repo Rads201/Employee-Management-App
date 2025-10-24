@@ -39,7 +39,15 @@ export class LoginComponent {
     }).subscribe({
       next: (response) => {
         console.log('Login successful:', response);
-        this.router.navigate(['/select-company']);
+
+        // For non-admin users with a company assigned, go directly to announcements
+        if (!response.admin && response.companyId) {
+          localStorage.setItem('selectedCompanyId', response.companyId.toString());
+          this.router.navigate(['/announcements']);
+        } else {
+          // Admin users or users without a company go to company selection
+          this.router.navigate(['/select-company']);
+        }
       },
       error: (error) => {
         console.error('Login failed:', error);

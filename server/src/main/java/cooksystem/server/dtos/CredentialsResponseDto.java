@@ -12,4 +12,5 @@ public class CredentialsResponseDto {
     private String username;
     private String email;
     private boolean admin;
+    private Long companyId; // Company ID for non-admin users (first company they belong to)
 }
