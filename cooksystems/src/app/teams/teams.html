@@ -54,7 +54,7 @@
              class="bg-blue-400/20 rounded-lg p-6 shadow border-2 border-blue-400/40 flex flex-col">
           <div class="mb-4">
             <h3 class="text-blue-900 font-bold text-xl mb-1">{{ team.name }}</h3>
-            <p class="text-blue-700 text-sm">{{ team.users?.length || 0 }} Members</p>
+            <p class="text-blue-700 text-sm">{{ team.users.length || 0 }} Members</p>
           </div>
           <p class="text-blue-900 mb-4">{{ team.description }}</p>
           <div class="space-y-2 mb-4">
@@ -62,7 +62,7 @@
             <div class="flex flex-wrap gap-2">
               <span *ngFor="let user of team.users"
                     class="bg-blue-500 text-white text-xs px-3 py-1 rounded-full">
-                {{ user.profile?.first }} {{ user.profile?.last }}
+                {{ user.profile.first }} {{ user.profile.last }}
               </span>
             </div>
           </div>
