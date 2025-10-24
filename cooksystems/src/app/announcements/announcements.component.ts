@@ -13,7 +13,6 @@ import { NavbarComponent } from '../shared/navbar/navbar.component';
   standalone: true,
   imports: [CommonModule, MatButtonModule, MatDialogModule, NavbarComponent],
   templateUrl: './announcements.component.html',
-  styleUrls: ['./announcements.component.css']
 })
 export class AnnouncementsComponent implements OnInit {
   announcements: AnnouncementDto[] = [];
@@ -42,7 +41,7 @@ export class AnnouncementsComponent implements OnInit {
     }
 
     // Try to get companyId from query params or localStorage
-    this.route.queryParams.subscribe(params => {
+    this.route.queryParams.subscribe((params) => {
       if (params['companyId']) {
         this.companyId = +params['companyId'];
         localStorage.setItem('selectedCompanyId', this.companyId.toString());
@@ -80,11 +79,11 @@ export class AnnouncementsComponent implements OnInit {
       panelClass: 'custom-modal',
       data: {
         companyId: this.companyId,
-        userId: this.userId
-      }
+        userId: this.userId,
+      },
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result) {
         this.loadAnnouncements();
       }
@@ -106,7 +105,7 @@ export class AnnouncementsComponent implements OnInit {
         // Clear local data and navigate anyway
         this.authService.clearUserData();
         this.router.navigate(['/']);
-      }
+      },
     });
   }
 }

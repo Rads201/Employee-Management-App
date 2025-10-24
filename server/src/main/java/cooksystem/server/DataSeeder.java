@@ -50,7 +50,10 @@ public class DataSeeder implements CommandLineRunner {
             User orson = new User();
             orson.setCredentials(new Credentials("orsonjiang", "password2", "orson.jiang@example.com"));
             orson.setProfile(new Profile("Orson", "Jiang", "6666666666"));
-            // default userState applies (active=false, admin=false, status=PENDING)
+            UserState orsonState = new UserState();
+            orsonState.setAdmin(true);
+            orsonState.setStatus(UserState.Status.JOINED);
+            orson.setUserState(orsonState);
 
             User randy = new User();
             randy.setCredentials(new Credentials("randyli", "password3", "randy.li@example.com"));
@@ -65,22 +68,56 @@ public class DataSeeder implements CommandLineRunner {
             alice.setProfile(new Profile("Alice", "Brown", "8888888888"));
             // default userState applies (active=false, admin=false, status=PENDING)
 
-            // --- Assign users to companies (owning side only) ---
+            User sarah = new User();
+            sarah.setCredentials(new Credentials("sarahchen", "password5", "sarah.chen@example.com"));
+            sarah.setProfile(new Profile("Sarah", "Chen", "9999999999"));
+            UserState sarahState = new UserState();
+            sarahState.setActive(true);
+            sarahState.setStatus(UserState.Status.JOINED);
+            sarah.setUserState(sarahState);
+
+            User michael = new User();
+            michael.setCredentials(new Credentials("michaelsmith", "password6", "michael.smith@example.com"));
+            michael.setProfile(new Profile("Michael", "Smith", "1010101010"));
+            UserState michaelState = new UserState();
+            michaelState.setActive(true);
+            michaelState.setStatus(UserState.Status.JOINED);
+            michael.setUserState(michaelState);
+
+            User jennifer = new User();
+            jennifer.setCredentials(new Credentials("jenniferwang", "password7", "jennifer.wang@example.com"));
+            jennifer.setProfile(new Profile("Jennifer", "Wang", "1212121212"));
+            UserState jenniferState = new UserState();
+            jenniferState.setActive(true);
+            jenniferState.setStatus(UserState.Status.JOINED);
+            jennifer.setUserState(jenniferState);
+
+            // Admins are added to ALL companies
             richard.getCompanies().add(fedex);
             richard.getCompanies().add(amazon);
             richard.getCompanies().add(happySoft);
+            richard.getCompanies().add(cookSystems);
+            richard.getCompanies().add(uberEats);
 
+            orson.getCompanies().add(fedex);
             orson.getCompanies().add(amazon);
+            orson.getCompanies().add(happySoft);
+            orson.getCompanies().add(cookSystems);
             orson.getCompanies().add(uberEats);
 
+            // Regular users are assigned to ONE company each
             randy.getCompanies().add(cookSystems);
 
             alice.getCompanies().add(fedex);
-            alice.getCompanies().add(uberEats);
-            alice.getCompanies().add(cookSystems);
+
+            sarah.getCompanies().add(happySoft);
+
+            michael.getCompanies().add(amazon);
+
+            jennifer.getCompanies().add(uberEats);
 
             // Save all users
-            userRepository.saveAll(List.of(richard, orson, randy, alice));
+            userRepository.saveAll(List.of(richard, orson, randy, alice, sarah, michael, jennifer));
         }
     }
 

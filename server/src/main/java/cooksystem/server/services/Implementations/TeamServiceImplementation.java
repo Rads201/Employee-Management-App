@@ -72,6 +72,11 @@ public class TeamServiceImplementation implements TeamService {
         Team team = teamMapper.requestDtoToEntity(teamRequestDto);
         team.setCompany(company);
         team.setUsers(users);
+
+        for (User user : users) {
+            user.getTeams().add(team);
+        }
+
         return teamMapper.entityToDto(teamRepository.saveAndFlush(team));
     }
 

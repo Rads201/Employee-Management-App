@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
 import { ApiService } from './api.service';
 import { Observable } from 'rxjs';
-import { ProfileDto, UserStateDto, CredentialsRequestDto, UserRequestDto } from './announcement.service';
+import { ProfileDto, UserStateDto, UserRequestDto, UserCredentialsDto } from './announcement.service';
 
 export interface UserResponseDto {
   id: number;
-  credentials: CredentialsRequestDto;
+  credentials: UserCredentialsDto;
   profile: ProfileDto;
   userState: UserStateDto;
 }

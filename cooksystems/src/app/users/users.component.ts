@@ -13,7 +13,6 @@ import { NavbarComponent } from '../shared/navbar/navbar.component';
   standalone: true,
   imports: [CommonModule, MatButtonModule, MatDialogModule, NavbarComponent],
   templateUrl: './users.component.html',
-  styleUrls: ['./users.component.css']
 })
 export class UsersComponent implements OnInit {
   users: UserResponseDto[] = [];
@@ -40,7 +39,7 @@ export class UsersComponent implements OnInit {
     }
 
     // Try to get companyId from query params or localStorage
-    this.route.queryParams.subscribe(params => {
+    this.route.queryParams.subscribe((params) => {
       if (params['companyId']) {
         this.companyId = +params['companyId'];
         localStorage.setItem('selectedCompanyId', this.companyId.toString());
@@ -59,7 +58,7 @@ export class UsersComponent implements OnInit {
     this.isLoading = true;
     this.errorMessage = '';
 
-    this.userService.getAllUsers().subscribe({
+    this.userService.getUsersByCompany(this.companyId).subscribe({
       next: (users) => {
         this.users = users;
         this.isLoading = false;
@@ -77,11 +76,11 @@ export class UsersComponent implements OnInit {
       width: '500px',
       panelClass: 'custom-modal',
       data: {
-        companyId: this.companyId
-      }
+        companyId: this.companyId,
+      },
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result) {
         this.loadUsers();
       }
@@ -103,7 +102,7 @@ export class UsersComponent implements OnInit {
         // Clear local data and navigate anyway
         this.authService.clearUserData();
         this.router.navigate(['/']);
-      }
+      },
     });
   }
 }

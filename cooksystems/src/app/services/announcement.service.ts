@@ -19,6 +19,11 @@ export interface CredentialsRequestDto {
   password: string;
 }
 
+export interface UserCredentialsDto {
+  username: string;
+  email: string;
+}
+
 export interface UserRequestDto {
   credentials: CredentialsRequestDto;
   profile: ProfileDto;
