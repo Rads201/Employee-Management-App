@@ -4,6 +4,7 @@ import cooksystem.server.dtos.CredentialsRequestDto;
 import cooksystem.server.dtos.CredentialsResponseDto;
 import cooksystem.server.dtos.LogoutResponseDto;
 import cooksystem.server.entities.User;
+import cooksystem.server.entities.embaddables.UserState;
 import cooksystem.server.exceptions.AuthenticationException;
 import cooksystem.server.repositories.UserRepository;
 import cooksystem.server.services.AuthService;
@@ -25,6 +26,14 @@ public class AuthServiceImplementation implements AuthService {
     public CredentialsResponseDto loginWithSession(CredentialsRequestDto credentialsRequestDto, HttpServletRequest request) {
         // Authenticate user - Calls helper function
         User user = authenticateUser(credentialsRequestDto);
+
+        // Update user state on login: set active to true and status to JOINED
+        UserState userState = user.getUserState();
+        if (userState.getStatus() == UserState.Status.PENDING) {
+            userState.setStatus(UserState.Status.JOINED);
+        }
+        userState.setActive(true);
+        userRepository.save(user);
 
         // Invalidate old session
         HttpSession oldHttpSession = request.getSession(false);

@@ -57,6 +57,7 @@ public class DataSeeder implements CommandLineRunner {
             randy.setProfile(new Profile("Randy", "Li", "7777777777"));
             UserState randyState = new UserState();
             randyState.setStatus(UserState.Status.JOINED); // override status
+            randyState.setActive(true);
             randy.setUserState(randyState);
 
             User alice = new User();
