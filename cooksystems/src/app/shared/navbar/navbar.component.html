@@ -14,8 +14,8 @@
     <div class="flex items-center space-x-6">
       <button (click)="navigateTo('/announcements')" class="text-blue-900 hover:text-blue-700 font-medium">Home</button>
       <button (click)="navigateTo('/teams')" class="text-blue-900 hover:text-blue-700 font-medium">Teams</button>
-      <button (click)="navigateTo('/users')" class="text-blue-900 hover:text-blue-700 font-medium">Users</button>
-      <button (click)="navigateTo('/company')" class="text-blue-900 hover:text-blue-700 font-medium">Company</button>
+      <button *ngIf="isAdmin" (click)="navigateTo('/users')" class="text-blue-900 hover:text-blue-700 font-medium">Users</button>
+      <button *ngIf="isAdmin" (click)="navigateTo('/company')" class="text-blue-900 hover:text-blue-700 font-medium">Company</button>
       <button (click)="logout()" class="text-blue-900 hover:text-blue-700 font-medium">Logout</button>
     </div>
   </div>
