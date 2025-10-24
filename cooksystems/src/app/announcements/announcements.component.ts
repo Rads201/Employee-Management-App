@@ -6,11 +6,12 @@ import { AnnouncementService, AnnouncementDto } from '../services/announcement.s
 import { CreateAnnouncementModalComponent } from './create-announcement-modal/create-announcement-modal.component';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AuthService } from '../services/auth.service';
+import { NavbarComponent } from '../shared/navbar/navbar.component';
 
 @Component({
   selector: 'app-announcements',
   standalone: true,
-  imports: [CommonModule, MatButtonModule, MatDialogModule],
+  imports: [CommonModule, MatButtonModule, MatDialogModule, NavbarComponent],
   templateUrl: './announcements.component.html',
   styleUrls: ['./announcements.component.css']
 })

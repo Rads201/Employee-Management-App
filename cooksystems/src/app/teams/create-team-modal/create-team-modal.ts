@@ -50,7 +50,7 @@ export class CreateTeamModalComponent implements OnInit {
 
   loadUsers(): void {
     this.isLoadingUsers = true;
-    this.userService.getAllUsers().subscribe({
+    this.userService.getUsersByCompany(this.data.companyId).subscribe({
       next: (users) => {
         this.availableUsers = users.filter(user => user.userState.active);
         this.isLoadingUsers = false;

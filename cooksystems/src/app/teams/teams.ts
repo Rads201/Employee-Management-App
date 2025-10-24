@@ -6,11 +6,12 @@ import { TeamService, TeamDto } from '../services/team.service';
 import { CreateTeamModalComponent } from './create-team-modal/create-team-modal';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AuthService } from '../services/auth.service';
+import { NavbarComponent } from '../shared/navbar/navbar.component';
 
 @Component({
   selector: 'app-teams',
   standalone: true,
-  imports: [CommonModule, MatButtonModule, MatDialogModule],
+  imports: [CommonModule, MatButtonModule, MatDialogModule, NavbarComponent],
   templateUrl: './teams.html',
   styleUrl: './teams.css',
 })

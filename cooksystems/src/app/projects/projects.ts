@@ -7,11 +7,12 @@ import { CreateProjectModalComponent } from './create-project-modal/create-proje
 import { EditProjectModalComponent } from './edit-project-modal/edit-project-modal';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AuthService } from '../services/auth.service';
+import { NavbarComponent } from '../shared/navbar/navbar.component';
 
 @Component({
   selector: 'app-projects',
   standalone: true,
-  imports: [CommonModule, MatButtonModule, MatDialogModule],
+  imports: [CommonModule, MatButtonModule, MatDialogModule, NavbarComponent],
   templateUrl: './projects.html',
   styleUrl: './projects.css',
 })

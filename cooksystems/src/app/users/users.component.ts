@@ -6,11 +6,12 @@ import { UserService, UserResponseDto } from '../services/user.service';
 import { AddUserModalComponent } from './add-user-modal/add-user-modal.component';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AuthService } from '../services/auth.service';
+import { NavbarComponent } from '../shared/navbar/navbar.component';
 
 @Component({
   selector: 'app-users',
   standalone: true,
-  imports: [CommonModule, MatButtonModule, MatDialogModule],
+  imports: [CommonModule, MatButtonModule, MatDialogModule, NavbarComponent],
   templateUrl: './users.component.html',
   styleUrls: ['./users.component.css']
 })
