@@ -5,7 +5,7 @@ import { MatDialogModule, MatDialog } from '@angular/material/dialog';
 import { ProjectService, ProjectDto } from '../services/project.service';
 import { CreateProjectModalComponent } from './create-project-modal/create-project-modal';
 import { EditProjectModalComponent } from './edit-project-modal/edit-project-modal';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 import { NavbarComponent } from '../shared/navbar/navbar.component';
 
@@ -31,7 +31,6 @@ export class Projects implements OnInit {
     private projectService: ProjectService,
     private dialog: MatDialog,
     private router: Router,
-    private route: ActivatedRoute,
     private authService: AuthService
   ) {}
 
@@ -44,18 +43,21 @@ export class Projects implements OnInit {
       this.userId = userData.id;
     }
 
-    // Try to get companyId and teamId from query params
-    this.route.queryParams.subscribe(params => {
-      if (params['companyId']) {
-        this.companyId = +params['companyId'];
-      }
-      if (params['teamId']) {
-        this.teamId = +params['teamId'];
-      }
-      if (params['teamName']) {
-        this.teamName = params['teamName'];
-      }
-    });
+    // Get companyId, teamId, and teamName from localStorage
+    const storedCompanyId = localStorage.getItem('selectedCompanyId');
+    if (storedCompanyId) {
+      this.companyId = +storedCompanyId;
+    }
+
+    const storedTeamId = localStorage.getItem('selectedTeamId');
+    if (storedTeamId) {
+      this.teamId = +storedTeamId;
+    }
+
+    const storedTeamName = localStorage.getItem('selectedTeamName');
+    if (storedTeamName) {
+      this.teamName = storedTeamName;
+    }
 
     this.loadProjects();
   }
@@ -115,12 +117,11 @@ export class Projects implements OnInit {
   }
 
   navigateTo(route: string): void {
-    // Preserve companyId when navigating
-    this.router.navigate([route], { queryParams: { companyId: this.companyId } });
+    this.router.navigate([route]);
   }
 
   goBack(): void {
-    this.router.navigate(['/teams'], { queryParams: { companyId: this.companyId } });
+    this.router.navigate(['/teams']);
   }
 
   logout(): void {

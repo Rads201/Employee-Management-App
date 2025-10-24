@@ -50,9 +50,7 @@ export class SelectCompanyComponent implements OnInit {
       console.log('Selected company ID:', this.selectedCompanyId);
       // Store company ID in localStorage
       localStorage.setItem('selectedCompanyId', this.selectedCompanyId.toString());
-      this.router.navigate(['/announcements'], {
-        queryParams: { companyId: this.selectedCompanyId }
-      });
+      this.router.navigate(['/announcements']);
     }
   }
 }

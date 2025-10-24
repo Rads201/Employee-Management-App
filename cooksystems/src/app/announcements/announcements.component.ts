@@ -4,7 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDialogModule, MatDialog } from '@angular/material/dialog';
 import { AnnouncementService, AnnouncementDto } from '../services/announcement.service';
 import { CreateAnnouncementModalComponent } from './create-announcement-modal/create-announcement-modal.component';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 import { NavbarComponent } from '../shared/navbar/navbar.component';
 
@@ -27,7 +27,6 @@ export class AnnouncementsComponent implements OnInit {
     private announcementService: AnnouncementService,
     private dialog: MatDialog,
     private router: Router,
-    private route: ActivatedRoute,
     private authService: AuthService
   ) {}
 
@@ -40,18 +39,11 @@ export class AnnouncementsComponent implements OnInit {
       this.userId = userData.id;
     }
 
-    // Try to get companyId from query params or localStorage
-    this.route.queryParams.subscribe((params) => {
-      if (params['companyId']) {
-        this.companyId = +params['companyId'];
-        localStorage.setItem('selectedCompanyId', this.companyId.toString());
-      } else {
-        const storedCompanyId = localStorage.getItem('selectedCompanyId');
-        if (storedCompanyId) {
-          this.companyId = +storedCompanyId;
-        }
-      }
-    });
+    // Get companyId from localStorage
+    const storedCompanyId = localStorage.getItem('selectedCompanyId');
+    if (storedCompanyId) {
+      this.companyId = +storedCompanyId;
+    }
 
     this.loadAnnouncements();
   }
@@ -91,8 +83,7 @@ export class AnnouncementsComponent implements OnInit {
   }
 
   navigateTo(route: string): void {
-    // Preserve companyId when navigating
-    this.router.navigate([route], { queryParams: { companyId: this.companyId } });
+    this.router.navigate([route]);
   }
 
   logout(): void {

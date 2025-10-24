@@ -33,7 +33,7 @@ export class NavbarComponent implements OnInit {
   }
 
   navigateTo(route: string): void {
-    this.router.navigate([route], { queryParams: { companyId: this.companyId } });
+    this.router.navigate([route]);
   }
 
   logout(): void {

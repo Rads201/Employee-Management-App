@@ -4,7 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDialogModule, MatDialog } from '@angular/material/dialog';
 import { TeamService, TeamDto } from '../services/team.service';
 import { CreateTeamModalComponent } from './create-team-modal/create-team-modal';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 import { NavbarComponent } from '../shared/navbar/navbar.component';
 
@@ -28,7 +28,6 @@ export class Teams implements OnInit {
     private teamService: TeamService,
     private dialog: MatDialog,
     private router: Router,
-    private route: ActivatedRoute,
     private authService: AuthService
   ) {}
 
@@ -41,18 +40,11 @@ export class Teams implements OnInit {
       this.userId = userData.id;
     }
 
-    // Try to get companyId from query params or localStorage
-    this.route.queryParams.subscribe(params => {
-      if (params['companyId']) {
-        this.companyId = +params['companyId'];
-        localStorage.setItem('selectedCompanyId', this.companyId.toString());
-      } else {
-        const storedCompanyId = localStorage.getItem('selectedCompanyId');
-        if (storedCompanyId) {
-          this.companyId = +storedCompanyId;
-        }
-      }
-    });
+    // Get companyId from localStorage
+    const storedCompanyId = localStorage.getItem('selectedCompanyId');
+    if (storedCompanyId) {
+      this.companyId = +storedCompanyId;
+    }
 
     this.loadTeams();
   }
@@ -92,18 +84,14 @@ export class Teams implements OnInit {
   }
 
   navigateTo(route: string): void {
-    // Preserve companyId when navigating
-    this.router.navigate([route], { queryParams: { companyId: this.companyId } });
+    this.router.navigate([route]);
   }
 
   navigateToProjects(teamId: number, teamName: string): void {
-    this.router.navigate(['/projects'], {
-      queryParams: {
-        companyId: this.companyId,
-        teamId: teamId,
-        teamName: teamName
-      }
-    });
+    // Store teamId and teamName in localStorage for projects page
+    localStorage.setItem('selectedTeamId', teamId.toString());
+    localStorage.setItem('selectedTeamName', teamName);
+    this.router.navigate(['/projects']);
   }
 
   logout(): void {
