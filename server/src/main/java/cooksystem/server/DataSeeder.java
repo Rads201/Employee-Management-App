@@ -1,10 +1,12 @@
 package cooksystem.server;
 
+import cooksystem.server.entities.Announcement;
 import cooksystem.server.entities.Company;
 import cooksystem.server.entities.User;
 import cooksystem.server.entities.embaddables.Credentials;
 import cooksystem.server.entities.embaddables.Profile;
 import cooksystem.server.entities.embaddables.UserState;
+import cooksystem.server.repositories.AnnouncementRepository;
 import cooksystem.server.repositories.CompanyRepository;
 import cooksystem.server.repositories.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -19,11 +21,13 @@ public class DataSeeder implements CommandLineRunner {
 
     private final UserRepository userRepository;
     private final CompanyRepository companyRepository;
+    private final AnnouncementRepository announcementRepository;
 
     @Override
     public void run(String... args) throws Exception {
         seedCompanies();
         seedUsers();
+        seedAnnouncements();
     }
 
     public void seedUsers() {
@@ -102,6 +106,94 @@ public class DataSeeder implements CommandLineRunner {
             uberEats.setDescription("Food delivery platform");
 
             companyRepository.saveAll(List.of(happySoft, cookSystems, fedex, amazon, uberEats));
+        }
+    }
+
+    public void seedAnnouncements() {
+        if (announcementRepository.count() == 0) {
+            List<Company> companies = companyRepository.findAll();
+            List<User> users = userRepository.findAll();
+
+            Company fedex = companies.stream().filter(c -> c.getName().equalsIgnoreCase("FedEx")).findFirst().orElseThrow();
+            Company amazon = companies.stream().filter(c -> c.getName().equalsIgnoreCase("Amazon")).findFirst().orElseThrow();
+            Company cookSystems = companies.stream().filter(c -> c.getName().equalsIgnoreCase("CookSystems")).findFirst().orElseThrow();
+            Company uberEats = companies.stream().filter(c -> c.getName().equalsIgnoreCase("UberEats")).findFirst().orElseThrow();
+            Company happySoft = companies.stream().filter(c -> c.getName().equalsIgnoreCase("Happy Soft")).findFirst().orElseThrow();
+
+            User richard = users.stream().filter(u -> u.getCredentials().getUsername().equals("richardmaliyetu")).findFirst().orElseThrow();
+            User orson = users.stream().filter(u -> u.getCredentials().getUsername().equals("orsonjiang")).findFirst().orElseThrow();
+            User randy = users.stream().filter(u -> u.getCredentials().getUsername().equals("randyli")).findFirst().orElseThrow();
+            User alice = users.stream().filter(u -> u.getCredentials().getUsername().equals("alicebrown")).findFirst().orElseThrow();
+
+            // FedEx Announcements
+            Announcement fedex1 = new Announcement();
+            fedex1.setTitle("Holiday Shipping Schedule");
+            fedex1.setMessage("Please note our updated shipping schedule for the upcoming holiday season. All shipments must be processed by December 20th to guarantee delivery before Christmas.");
+            fedex1.setCompany(fedex);
+            fedex1.setAuthor(richard);
+
+            Announcement fedex2 = new Announcement();
+            fedex2.setTitle("Safety Training Required");
+            fedex2.setMessage("All warehouse staff are required to complete the updated safety training module by the end of this month. Login credentials have been sent to your company email.");
+            fedex2.setCompany(fedex);
+            fedex2.setAuthor(alice);
+
+            // Amazon Announcements
+            Announcement amazon1 = new Announcement();
+            amazon1.setTitle("Prime Day Preparation");
+            amazon1.setMessage("Prime Day is approaching! All departments should review their inventory levels and staffing schedules. Extra shifts are available - contact your manager to sign up.");
+            amazon1.setCompany(amazon);
+            amazon1.setAuthor(richard);
+
+            Announcement amazon2 = new Announcement();
+            amazon2.setTitle("New Warehouse Opening");
+            amazon2.setMessage("Exciting news! We're opening a new fulfillment center in Dallas, TX next quarter. Internal transfer applications are now being accepted.");
+            amazon2.setCompany(amazon);
+            amazon2.setAuthor(orson);
+
+            // CookSystems Announcements
+            Announcement cook1 = new Announcement();
+            cook1.setTitle("Team Building Event");
+            cook1.setMessage("Join us for our quarterly team building event on Friday! We'll have lunch, games, and prizes. RSVP by Wednesday to help us get an accurate headcount.");
+            cook1.setCompany(cookSystems);
+            cook1.setAuthor(randy);
+
+            Announcement cook2 = new Announcement();
+            cook2.setTitle("New Client Onboarding");
+            cook2.setMessage("Welcome to our newest client partnership! We're excited to announce we'll be working with a Fortune 500 tech company starting next month. More details to follow.");
+            cook2.setCompany(cookSystems);
+            cook2.setAuthor(alice);
+
+            // UberEats Announcements
+            Announcement uber1 = new Announcement();
+            uber1.setTitle("Driver Incentive Program");
+            uber1.setMessage("New driver incentive program launching this week! Earn bonus pay for deliveries during peak hours. Check the app for full details and qualifying times.");
+            uber1.setCompany(uberEats);
+            uber1.setAuthor(orson);
+
+            Announcement uber2 = new Announcement();
+            uber2.setTitle("Restaurant Partner Expansion");
+            uber2.setMessage("We've added 50+ new restaurant partners in your area! Check out the new options and help us spread the word to customers.");
+            uber2.setCompany(uberEats);
+            uber2.setAuthor(alice);
+
+            // Happy Soft Announcements
+            Announcement happy1 = new Announcement();
+            happy1.setTitle("New Game Release!");
+            happy1.setMessage("We're thrilled to announce that 'Happy Quest 2' has officially launched! The team has worked incredibly hard on this release. Congratulations everyone!");
+            happy1.setCompany(happySoft);
+            happy1.setAuthor(richard);
+
+            Announcement happy2 = new Announcement();
+            happy2.setTitle("Crunch Time Policy Update");
+            happy2.setMessage("Important update: We're implementing a new work-life balance policy. Mandatory crunch time is being eliminated. All overtime must be voluntary and approved in advance.");
+            happy2.setCompany(happySoft);
+            happy2.setAuthor(richard);
+
+            announcementRepository.saveAll(List.of(
+                fedex1, fedex2, amazon1, amazon2, cook1, cook2,
+                uber1, uber2, happy1, happy2
+            ));
         }
     }
 }
